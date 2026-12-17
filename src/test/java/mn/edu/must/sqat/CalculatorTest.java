@@ -84,8 +84,16 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("divide: 0-д хуваахад exception")
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroByNumber() {
+        assertEquals(0, calc.divide(0, 7));
+    }
+
+    @Test
+    @DisplayName("divide: 0-д хуваахад exception ба мессеж")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
+        IllegalArgumentException ex =
+                assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
 }

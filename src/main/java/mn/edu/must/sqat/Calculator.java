@@ -22,7 +22,14 @@ public final class Calculator {
         return a * b;
     }
 
-    /** a-г b-д хуваана; b == 0 үед IllegalArgumentException шиднэ. */
+    /**
+     * a-г b-д хуваасан бүхэл хэсэг.
+     *
+     * <p>Java-гийн int хуваалт тул үр дүнг тэг рүү таслана:
+     * divide(7, 2) == 3, divide(-7, 2) == -3 (-4 биш).</p>
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
